@@ -1,12 +1,6 @@
 package bot;
 
-// ============================================================
-//  LogicaBot.java  ->  ESTE ES EL ARCHIVO DEL ALUMNO
-//  Aquí va la lógica de tu bot. Por ahora hace lo más simple:
-//  recibe un mensaje y responde con ese mismo mensaje.
-//  En clase vamos a crecerlo desde aquí.
-// ============================================================
-
+import java.util.Locale;
 
 public class LogicaBot {
 
@@ -102,7 +96,7 @@ public class LogicaBot {
             for (int i = 0; i < contador; i++) {
                 if (nombres[i].equalsIgnoreCase(mensaje)) {
                     estado = "MENU";
-                    return "PRECIO: $" + precios[i] + " - EXISTENCIA: " + existencias[i] + "\n\n" + menu();
+                    return "PRECIO: $" + String.format(Locale.US, "%.2f", precios[i]) + " - EXISTENCIA: " + existencias[i] + "\n\n" + menu();
                 }
             }
             estado = "MENU";
@@ -194,7 +188,7 @@ public class LogicaBot {
 
         String lista = "";
         for (int i = 0; i < contador; i++) {
-            lista = lista + (i + 1) + ". " + nombres[i] + "- $" + precios[i] + "- Existencia: " + existencias[i] + "\n";
+            lista = lista + (i + 1) + ". " + nombres[i] + "- $" + String.format(Locale.US, "%.2f", precios[i]) + "- Existencia: " + existencias[i] + "\n";
         }
         return lista;
     }
@@ -212,8 +206,8 @@ public class LogicaBot {
                 masCaro = i;
             }
         }
-        return "VALOR TOTAL: $" + total +
+        return "VALOR TOTAL: $" + String.format(Locale.US, "%.2f", total) +
                 "\nPRODUCTO MÁS CARO: " + nombres[masCaro] +
-                "\nPRECIO: $" + precios[masCaro];
+                "\nPRECIO: $" + String.format(Locale.US, "%.2f", precios[masCaro]);
     }
 }
